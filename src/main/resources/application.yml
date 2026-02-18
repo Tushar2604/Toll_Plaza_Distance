@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: toll-plaza-distance
+
+  datasource:
+    url: jdbc:h2:mem:tollplaza;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+
+cache:
+  type: simple
+
+logging:
+  level:
+    root: INFO
+    com.example.tollplaza: DEBUG
+
+app:
+  routing:
+    provider: fake # change to `mappls` when a real client is implemented
+    # base-url: https://apis.mappls.com
+    # api-key: YOUR_API_KEY
+
